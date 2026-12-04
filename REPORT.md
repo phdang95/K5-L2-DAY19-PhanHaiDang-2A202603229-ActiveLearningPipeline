@@ -48,3 +48,8 @@ Giữ các đề mục và điền nội dung vào từng chỗ trống. Nếu c
 - **Tôi dừng ở vòng nào, vì sao và sẽ làm gì nếu có thêm hai giờ?**
   - Dừng ở `round2` (tổng 50 ảnh train) theo mốc bài lab quy định (đủ 2 vòng active learning sau `round0`).
   - Nếu có thêm 2 giờ: (1) chạy tiếp `round3` và ưu tiên bổ sung thêm các khung hình có `pedestrian` để khắc phục mất cân bằng lớp; (2) rà lại toàn bộ FP giữa `car` và `truck` trên tập train để giảm nhầm lẫn hai lớp này; (3) thử nghiệm tinh chỉnh ngưỡng confidence / unfreeze thêm layer (thay vì `freeze=23`) khi số ảnh train đã đủ lớn.
+
+## 6. Khai báo sử dụng AI
+
+- **Phần tự thực hiện:** Trực tiếp gán nhãn từ đầu toàn bộ 30 ảnh `test` và 20 ảnh `round0`; tự soát, chỉnh sửa và duyệt toàn bộ pre-label cho 15 ảnh `round1` và 15 ảnh `round2` trên trình duyệt theo `docs/GUIDELINE.md`; trực tiếp chạy huấn luyện các vòng trên Google Colab.
+- **Phần có hỗ trợ của AI:** Sử dụng trợ lý AI để hướng dẫn quy trình theo checkpoint, chạy các lệnh CLI (`tools/al.py`, `git`), trích xuất/đối chiếu số liệu từ `metrics.json`, `scores.csv`, `test_predictions.csv` và biên tập trình bày báo cáo. Toàn bộ số liệu trong báo cáo được giữ nguyên từ đầu ra của công cụ chấm.
